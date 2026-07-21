@@ -156,8 +156,8 @@ Run `supabase-schema.sql` in your Supabase project's SQL Editor. This creates:
 6. Print QR pages from `/admin/station/1`, `/admin/station/2`, `/admin/station/3`
 
 ### Before the Event
-- Verify `fhsu.edu` domain in [Resend](https://resend.com) so emails reach all participants (not just your own address)
-- Update the `from` address in `src/lib/email.ts` from `onboarding@resend.dev` to `noreply@fhsu.edu`
+- Verify a domain you control in [Resend](https://resend.com) so emails reach all participants (Resend's sandbox sender only delivers to the account owner's own address)
+- Update the `from` address in `src/lib/email.ts` to use your verified domain
 
 ---
 
