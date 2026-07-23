@@ -3,7 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
 
-const CAPTION = "AI in Higher Education: From Challenge to Opportunity (Fort Hays State University × American University of Phnom Penh). #IBTSS2026 #AIinEducation #FHSU";
+const CAPTION = "AI in Higher Education: From Challenge to Opportunity (Fort Hays State University x American University of Phnom Penh). #IBTSS2026 #AIinEducation #FHSU";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> }
