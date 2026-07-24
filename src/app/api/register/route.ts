@@ -17,31 +17,46 @@ export async function POST(req: NextRequest) {
 
   const { data: existing } = await db
     .from("participants")
-    .select("id")
+    .select("id, verified_at")
     .eq("email", clean)
     .single();
 
+  let participantId: string;
+
   if (existing) {
-    // Never silently resume someone else's passport under a "register" action.
-    // Send them to sign in instead, where the existing verified/unverified
-    // state is handled explicitly.
-    return NextResponse.json(
-      { error: "This email is already registered. Please sign in instead." },
-      { status: 409 }
-    );
+    if (existing.verified_at) {
+      // Never silently resume someone else's already-active passport under
+      // a "register" action. Send them to sign in instead.
+      return NextResponse.json(
+        { error: "This email is already registered. Please sign in instead." },
+        { status: 409 }
+      );
+    }
+    // Unverified — nobody has claimed this passport yet, so re-registering
+    // is just correcting a typo'd name and getting a fresh link, not
+    // resuming someone else's account.
+    const { error: updateError } = await db
+      .from("participants")
+      .update({ name: name.trim() })
+      .eq("id", existing.id);
+    if (updateError) {
+      return NextResponse.json({ error: updateError.message }, { status: 500 });
+    }
+    participantId = existing.id;
+  } else {
+    const { data, error } = await db
+      .from("participants")
+      .insert({ name: name.trim(), email: clean })
+      .select("id")
+      .single();
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    participantId = data.id;
   }
 
-  const { data, error } = await db
-    .from("participants")
-    .insert({ name: name.trim(), email: clean })
-    .select("id")
-    .single();
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  const token = createVerifyToken(data.id);
+  const token = createVerifyToken(participantId);
   const verifyUrl = `${BASE_URL}/verify?token=${encodeURIComponent(token)}`;
   const sendResult = await sendParticipantVerifyLink(clean, name.trim(), verifyUrl);
 
@@ -55,5 +70,5 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  return NextResponse.json({ id: data.id, pendingVerification: true });
+  return NextResponse.json({ id: participantId, pendingVerification: true });
 }
