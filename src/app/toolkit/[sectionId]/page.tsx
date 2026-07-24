@@ -399,7 +399,7 @@ export default function ToolkitSectionPage() {
                 Worksheets are only open to signed-in participants who attended. If you were there, sign in to pick up where you left off.
               </p>
               <button
-                onClick={openSignIn}
+                onClick={() => openSignIn()}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
                   background: "var(--fhsu-gold)", color: "var(--fhsu-black)",
@@ -425,7 +425,7 @@ export default function ToolkitSectionPage() {
                 Your answers are recorded under your registered email and save automatically as you type.
               </p>
               <button
-                onClick={openSignIn}
+                onClick={() => openSignIn()}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
                   background: "var(--fhsu-gold)", color: "var(--fhsu-black)",

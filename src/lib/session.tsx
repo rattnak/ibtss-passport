@@ -16,7 +16,7 @@ type Session = {
   signIn: (email: string) => Promise<{ ok: boolean; error?: string; unverified?: boolean; deviceConfirmationSent?: boolean }>;
   completeDeviceSignIn: (participantId: string) => Promise<{ ok: boolean }>;
   signOut: () => void;
-  openSignIn: () => void;
+  openSignIn: (next?: string) => void;
 };
 
 const SessionContext = createContext<Session>({
@@ -166,8 +166,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     clearStoredSession();
   }, []);
 
-  const openSignIn = useCallback(() => {
-    router.push("/my-passport");
+  const openSignIn = useCallback((next?: string) => {
+    router.push(next ? `/my-passport?next=${encodeURIComponent(next)}` : "/my-passport");
   }, [router]);
 
   return (

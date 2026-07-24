@@ -59,10 +59,15 @@ function MyPassportContent() {
     }
   }, [searchParams]);
 
-  // Signed in → straight to the passport
+  // Signed in → back to wherever sign-in was triggered from (e.g. the QR
+  // stamp page), or the passport by default. Only accept a same-site
+  // relative path for `next` — never redirect off this origin.
   useEffect(() => {
-    if (participantId) router.replace(`/passport/${participantId}`);
-  }, [participantId, router]);
+    if (!participantId) return;
+    const next = searchParams.get("next");
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+    router.replace(safeNext || `/passport/${participantId}`);
+  }, [participantId, router, searchParams]);
 
   function shakeIt(setShake: (v: boolean) => void) {
     setShake(true);

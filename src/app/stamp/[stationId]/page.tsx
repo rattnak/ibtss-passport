@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { BookOpen, Settings2, Search, CheckCircle2, Lock, ChevronRight } from "lucide-react";
+import { BookOpen, Settings2, Search, CheckCircle2, Lock, ChevronRight, LogIn, UserPlus } from "lucide-react";
 import { getStation } from "@/lib/stations";
 import { Footer } from "@/components/Footer";
+import { useSession } from "@/lib/session";
 
 const STATION_ICONS = [BookOpen, Settings2, Search];
 const STATION_COLORS = [
@@ -20,8 +21,8 @@ export default function StampPage() {
   const station = getStation(stationId);
   const sc = STATION_COLORS[stationId - 1];
   const Icon = station ? STATION_ICONS[stationId - 1] : null;
+  const { participantId: sessionParticipantId, openSignIn } = useSession();
 
-  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{
     success: boolean;
@@ -31,6 +32,28 @@ export default function StampPage() {
     stampsCollected?: number;
     error?: string;
   } | null>(null);
+  const autoStamped = useRef(false);
+
+  // Already signed in on this device — stamp immediately, no manual email
+  // entry needed. Only someone with no active session sees the sign-in
+  // prompt below.
+  useEffect(() => {
+    if (!sessionParticipantId || autoStamped.current || result || !station) return;
+    autoStamped.current = true;
+    setLoading(true);
+    fetch("/api/stamp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ participantId: sessionParticipantId, stationId }),
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        setResult(res.ok
+          ? { participantId: sessionParticipantId, ...data }
+          : { success: false, error: data.error ?? "Could not record your stamp." });
+      })
+      .finally(() => setLoading(false));
+  }, [sessionParticipantId, result, station, stationId]);
 
   if (!station || !sc || !Icon) {
     return (
@@ -38,33 +61,6 @@ export default function StampPage() {
         <p style={{ color: "var(--gold-text)", fontFamily: "'Barlow Condensed', 'Barlow', sans-serif", fontSize: 18 }}>Invalid station.</p>
       </main>
     );
-  }
-
-  async function handleStamp(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    const lookupRes = await fetch(`/api/participant-by-email?email=${encodeURIComponent(email)}`);
-    if (!lookupRes.ok) {
-      setResult({ success: false, error: "No passport found for this email. Please register first at the event welcome desk." });
-      setLoading(false);
-      return;
-    }
-    const { id: participantId, verified } = await lookupRes.json();
-    if (!verified) {
-      setResult({ success: false, error: "Please confirm your email first — check your inbox for the link we sent when you registered." });
-      setLoading(false);
-      return;
-    }
-    try { localStorage.setItem("ibtss_email", email.toLowerCase().trim()); } catch {}
-    const stampRes = await fetch("/api/stamp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ participantId, stationId }),
-    });
-    const data = await stampRes.json();
-    if (!stampRes.ok) { setResult({ success: false, error: data.error }); setLoading(false); return; }
-    setResult({ ...data, participantId });
-    setLoading(false);
   }
 
   const remaining = result ? 3 - (result.stampsCollected ?? 0) : 0;
@@ -102,41 +98,33 @@ export default function StampPage() {
       </div>
 
       {/* Action card */}
-      {!result ? (
-        <div style={{ background: "var(--cream)", borderRadius: 20, padding: "24px", width: "100%", maxWidth: 360, boxShadow: "0 8px 40px rgba(0,0,0,0.35)" }}>
+      {!result && sessionParticipantId ? (
+        <div style={{ background: "var(--cream)", borderRadius: 20, padding: "24px", width: "100%", maxWidth: 360, boxShadow: "0 8px 40px rgba(0,0,0,0.35)", textAlign: "center" }}>
+          <p role="status" style={{ fontSize: 14, color: "#888" }}>{loading ? "Stamping your passport…" : "One moment…"}</p>
+        </div>
+      ) : !result ? (
+        <div style={{ background: "var(--cream)", borderRadius: 20, padding: "24px", width: "100%", maxWidth: 360, boxShadow: "0 8px 40px rgba(0,0,0,0.35)", textAlign: "center" }}>
           <h2 style={{ fontFamily: "'Barlow Condensed', 'Barlow', sans-serif", fontSize: 18, color: "var(--navy)", fontWeight: 700, marginBottom: 4 }}>
             Collect your stamp
           </h2>
-          <p style={{ fontSize: 13, color: "#888", marginBottom: 20 }}>Enter your email to record your visit.</p>
+          <p style={{ fontSize: 13, color: "#888", marginBottom: 20 }}>Sign in with your passport email to record your visit.</p>
 
-          <form onSubmit={handleStamp} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <input
-              type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g. jane.smith@example.com"
-              style={{
-                width: "100%", border: "1.5px solid #DDD5C4", borderRadius: 12,
-                padding: "12px 14px", fontSize: 14, color: "#1a1a1a",
-                background: "white", outline: "none", fontFamily: "inherit",
-              }}
-              onFocus={(e) => (e.target.style.borderColor = sc.color)}
-              onBlur={(e) => (e.target.style.borderColor = "#DDD5C4")}
-            />
-            <button
-              type="submit" disabled={loading}
-              style={{
-                width: "100%", background: loading ? "#aaa" : sc.color, color: "white",
-                border: "none", borderRadius: 14, padding: "14px 0",
-                fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer",
-                fontFamily: "inherit",
-              }}
-            >
-              {loading ? "Stamping…" : "Stamp My Passport"}
-            </button>
-          </form>
+          <button
+            onClick={() => openSignIn(`/stamp/${stationId}`)}
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
+              width: "100%", background: sc.color, color: "white",
+              border: "none", borderRadius: 14, padding: "14px 0",
+              fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+            }}
+          >
+            <LogIn size={16} strokeWidth={2} aria-hidden="true" /> Sign In
+          </button>
 
-          <p style={{ textAlign: "center", fontSize: 12, color: "#aaa", marginTop: 16 }}>
+          <p style={{ textAlign: "center", fontSize: 12, color: "#aaa", marginTop: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
+            <UserPlus size={13} strokeWidth={2} aria-hidden="true" />
             No passport yet?{" "}
-            <a href="/" style={{ color: sc.color, fontWeight: 600 }}>Register here</a>
+            <a href="/my-passport" style={{ color: sc.color, fontWeight: 600 }}>Register here</a>
           </p>
         </div>
       ) : result.error ? (

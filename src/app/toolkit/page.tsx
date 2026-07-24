@@ -13,7 +13,7 @@ function PdfLink({ pdfKey, label }: { pdfKey: string; label: string }) {
   if (!email) {
     return (
       <button
-        onClick={openSignIn}
+        onClick={() => openSignIn()}
         style={{
           display: "flex", alignItems: "center", gap: 10, width: "100%",
           background: "#FAFAFA", border: "1px solid #ECECEC",
