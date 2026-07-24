@@ -157,7 +157,7 @@ function PassportPageContent() {
   }
 
   function fullCaption() {
-    return reflection.trim() ? `${BASE_POST}\n\n${reflection.trim()}` : BASE_POST;
+    return reflection.trim() ? `${reflection.trim()}\n\n${BASE_POST}` : BASE_POST;
   }
 
   async function copyCaption() {
