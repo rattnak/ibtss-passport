@@ -338,6 +338,10 @@ TOOLKIT_SECTIONS.push({
   intro: "Where to go from here — keep exploring the tools you tried today, continue your learning, and stay connected with the workshop community.",
   interactive: false,
   blocks: [
+    { kind: "heading", text: "Claim Your Credly Badge" },
+    { kind: "links", links: [
+      { title: "Claim Your Credly Badge", url: "/Credly%20Badges%20at%20FHSU%20-%20Earner%20Experience.pdf", note: "Your digital badge is issued after the workshop team processes completions — this guide walks you through creating your account, accepting your badge, and adding it to LinkedIn" },
+    ]},
     { kind: "heading", text: "Keep Exploring Today's Tools" },
     { kind: "links", links: [
       { title: "Claude", url: "https://claude.ai", note: "Practice the Station 1 prompt-refinement exercise on your own task" },

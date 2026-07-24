@@ -8,7 +8,6 @@ import {
   Share2, Copy, Lock, ArrowRight, LogOut,
 } from "lucide-react";
 import { STATIONS } from "@/lib/stations";
-import CredlyBadgeCard from "@/components/CredlyBadgeCard";
 import { Footer } from "@/components/Footer";
 import { useSession } from "@/lib/session";
 
@@ -396,8 +395,6 @@ function PassportPageContent() {
                   </p>
                 </div>
               </div>
-
-              <CredlyBadgeCard isComplete={progress.is_complete} />
 
               {/* Reflection + preview */}
               <div>
