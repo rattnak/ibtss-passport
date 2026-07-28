@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { createVerifyToken } from "@/lib/participantAuth";
 import { sendParticipantVerifyLink } from "@/lib/email";
+import { isAllowedEmail } from "@/lib/allowlist";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
 
@@ -13,6 +14,14 @@ export async function POST(req: NextRequest) {
   }
 
   const clean = email.toLowerCase().trim();
+
+  if (!isAllowedEmail(clean)) {
+    return NextResponse.json(
+      { error: "This email isn't on the workshop roster. Please use the email you registered for IBTSS 2026 with." },
+      { status: 403 }
+    );
+  }
+
   const db = supabaseAdmin();
 
   const { data: existing } = await db

@@ -122,7 +122,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const clean = rawEmail.toLowerCase().trim();
     const res = await fetch(`/api/participant-by-email?email=${encodeURIComponent(clean)}`);
     if (!res.ok) {
-      return { ok: false, error: "No passport found for this email. Please register below." };
+      return { ok: false, error: "No passport found for this email. Use the email you registered for IBTSS 2026 with, or register below." };
     }
     const data = await res.json();
     if (!data.verified) {
