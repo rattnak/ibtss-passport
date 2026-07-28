@@ -22,19 +22,19 @@ export type Resource = {
 export const STATIONS: Station[] = [
   {
     id: 1,
-    title: "Station 1 — Faculty: Chatbots",
-    stampLabel: "Faculty · Chatbots",
-    takeHome: "Revised prompt + reflection",
+    title: "Station 1 — Faculty: Claude & Perplexity for Research",
+    stampLabel: "Faculty · Claude & Perplexity",
+    takeHome: "Side-by-side comparison + sample prompt",
     audience: "Faculty",
-    tools: ["Chatbots"],
+    tools: ["Claude", "Perplexity"],
     description:
-      "Use AI chatbots for course design and research: prompt refinement, drafting, and output evaluation. Practice responsible, critical AI use you can model for students.",
+      "A workflow for research and grant writing using Claude Pro and Perplexity (free version). Modify the same prompt for your research context and compare the outputs across free tier vs. Pro tier.",
     color: "from-blue-600 to-blue-800",
     accent: "blue",
     emoji: "📚",
     resources: [
       { title: "Claude by Anthropic", url: "https://claude.ai" },
-      { title: "Gemini by Google", url: "https://gemini.google.com" },
+      { title: "Perplexity", url: "https://www.perplexity.ai" },
       { title: "Responsible AI Use Guide (FHSU)", url: "https://www.fhsu.edu/ai/images/ai-use.pdf" },
     ],
   },

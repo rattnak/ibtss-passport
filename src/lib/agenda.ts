@@ -84,7 +84,7 @@ export const AGENDA: AgendaSession[] = [
     title: "AI Tool Rotation Stations",
     format: "Hands-On Rotations · 3 × 20 min",
     description:
-      "Rotate through three hands-on stations: AI chatbots for faculty, Claude Cowork for administrators & staff, and Gemini Notebook for students. Check in at each station to stamp your AI Learning Passport.",
+      "Rotate through three hands-on stations: Claude & Perplexity for faculty research and grant writing, Claude Cowork for administrators & staff, and Gemini Notebook for students. Check in at each station to stamp your AI Learning Passport.",
     links: [
       { title: "Station Check-In & Passport", href: "/stations", source: "AI Learning Passport", interactive: true },
       { title: "AI Tools for Faculty, Students & Administrators", href: "/toolkit/ai-tools", source: "Appendix · Pages 39–46" },
