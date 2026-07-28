@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   ChevronLeft, ExternalLink, PenLine, BookOpen, CheckCircle2,
-  CloudUpload, Check, LogIn, Gift,
+  CloudUpload, Check, LogIn, Gift, Lock,
 } from "lucide-react";
 import { getToolkitSection, ToolkitBlock, ToolkitField } from "@/lib/toolkit";
 import { isWorkshopOver } from "@/lib/agenda";
@@ -341,7 +341,7 @@ export default function ToolkitSectionPage() {
     );
   }
 
-  const needsSignIn = section.interactive && !email;
+  const needsSignIn = !email;
 
   return (
     <main className="min-h-full flex flex-col items-center px-4 pt-4 pb-8" style={{ background: "white" }}>
@@ -387,7 +387,7 @@ export default function ToolkitSectionPage() {
 
         {/* Body */}
         <div style={{ paddingBottom: 24 }}>
-          {needsSignIn && isWorkshopOver() ? (
+          {needsSignIn && section.interactive && isWorkshopOver() ? (
             <div style={{ background: "#FAFAFA", borderRadius: 16, padding: "28px 22px", border: "1px solid #E5E5E5", textAlign: "center" }}>
               <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#F2F2F2", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
                 <BookOpen size={24} color="#999" strokeWidth={1.8} aria-hidden="true" />
@@ -416,13 +416,17 @@ export default function ToolkitSectionPage() {
           ) : needsSignIn ? (
             <div style={{ background: "#FAFAFA", borderRadius: 16, padding: "28px 22px", border: "1px solid #E5E5E5", textAlign: "center" }}>
               <div style={{ width: 56, height: 56, borderRadius: "50%", background: "rgba(247,168,0,0.16)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
-                <PenLine size={24} color="var(--gold-text)" strokeWidth={1.8} aria-hidden="true" />
+                {section.interactive
+                  ? <PenLine size={24} color="var(--gold-text)" strokeWidth={1.8} aria-hidden="true" />
+                  : <Lock size={24} color="var(--gold-text)" strokeWidth={1.8} aria-hidden="true" />}
               </div>
               <h2 style={{ fontFamily: "'Barlow Condensed', 'Barlow', sans-serif", fontSize: 19, color: "var(--fhsu-black)", fontWeight: 700, marginBottom: 6 }}>
-                Sign in to fill this worksheet
+                {section.interactive ? "Sign in to fill this worksheet" : "Sign in to view this section"}
               </h2>
               <p style={{ fontSize: 13.5, color: "#666", marginBottom: 20, lineHeight: 1.6 }}>
-                Your answers are recorded under your registered email and save automatically as you type.
+                {section.interactive
+                  ? "Your answers are recorded under your registered email and save automatically as you type."
+                  : "Toolkit reference materials are available to signed-in participants only."}
               </p>
               <button
                 onClick={() => openSignIn()}
