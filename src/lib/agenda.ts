@@ -47,7 +47,7 @@ export const AGENDA: AgendaSession[] = [
     description:
       "Who is in the room, and what we already think. A show-of-hands and Menti-powered check-in on where each of us stands with AI right now — current use, confidence, policy familiarity, and our biggest concern or curiosity.",
     links: [
-      { title: "AI in My World — Self-Assessment", href: "/toolkit/ai-in-my-world", source: "Toolkit · Page 2", interactive: true },
+      { title: "AI in My World — Self-Assessment", href: "/toolkit/ai-in-my-world", source: "Toolkit · Page 3", interactive: true },
     ],
   },
   {
@@ -60,8 +60,8 @@ export const AGENDA: AgendaSession[] = [
     description:
       "Where we've been, where we are, and why it matters now. From calculators to generative AI, the ASEAN context, a three-stakeholder lens (faculty, students, administrators), and what current research tells us to do.",
     links: [
-      { title: "AI Landscape — Lecture Notes & Reflection", href: "/toolkit/ai-landscape", source: "Toolkit · Page 3", interactive: true },
-      { title: "What Does the Research Say?", href: "/toolkit/research-says", source: "Appendix · Pages 3–7" },
+      { title: "AI Landscape — Lecture Notes & Reflection", href: "/toolkit/ai-landscape", source: "Toolkit · Page 4", interactive: true },
+      { title: "What Does the Research Say?", href: "/toolkit/research-says", source: "Appendix · Pages 2–6" },
     ],
   },
   {
@@ -87,7 +87,7 @@ export const AGENDA: AgendaSession[] = [
       "Rotate through three hands-on stations: AI chatbots for faculty, Claude Cowork for administrators & staff, and Gemini Notebook for students. Check in at each station to stamp your AI Learning Passport.",
     links: [
       { title: "Station Check-In & Passport", href: "/stations", source: "AI Learning Passport", interactive: true },
-      { title: "AI Tools for Faculty, Students & Administrators", href: "/toolkit/ai-tools", source: "Toolkit · Page 4 / Appendix · Pages 40–47" },
+      { title: "AI Tools for Faculty, Students & Administrators", href: "/toolkit/ai-tools", source: "Appendix · Pages 39–46" },
     ],
   },
   {
@@ -126,9 +126,9 @@ export const AGENDA: AgendaSession[] = [
       "A guided tour of the digital toolkit you take home — prompt library, policy templates, curated resources — and time to draft your Personal AI Integration Plan: 30 days, 3–6 months, and one year from now.",
     links: [
       { title: "Personal AI Integration Plan", href: "/toolkit/integration-plan", source: "Toolkit · Pages 8–11", interactive: true },
-      { title: "Prompt Library", href: "/toolkit/prompt-library", source: "Appendix · Pages 54–62" },
-      { title: "Policy Language Templates", href: "/toolkit/policy-templates", source: "Appendix · Pages 63–69" },
-      { title: "Curated Resource List", href: "/toolkit/resources", source: "Appendix · Pages 47–53" },
+      { title: "Prompt Library", href: "/toolkit/prompt-library", source: "Appendix · Pages 53–60" },
+      { title: "Policy Language Templates", href: "/toolkit/policy-templates", source: "Appendix · Pages 61–68" },
+      { title: "Curated Resource List", href: "/toolkit/resources", source: "Appendix · Pages 47–52" },
     ],
   },
 ];

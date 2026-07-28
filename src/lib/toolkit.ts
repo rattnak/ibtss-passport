@@ -29,7 +29,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
   {
     id: "ai-in-my-world",
     title: "AI in My World",
-    source: "Participant Toolkit · Page 2",
+    source: "Participant Toolkit · Page 3",
     intro: "Before we begin, ground yourself in where you stand with AI right now. Your answers save automatically and stay private to you.",
     interactive: true,
     blocks: [
@@ -49,7 +49,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
   {
     id: "ai-landscape",
     title: "AI Landscape in Higher Education",
-    source: "Participant Toolkit · Page 3",
+    source: "Participant Toolkit · Page 4",
     intro: "Where we've been, where we are, and why it matters now. Use this page to take notes during the mini-lecture and capture your own context.",
     interactive: true,
     blocks: [
@@ -65,7 +65,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
   {
     id: "research-says",
     title: "What Does the Research Say?",
-    source: "Appendix · Pages 3–7",
+    source: "Appendix · Pages 2–6",
     intro: "A snapshot of 2024–2025 research on AI in higher education — the encouraging findings, the documented concerns, and what the evidence tells faculty and administrators to do.",
     interactive: false,
     blocks: [
@@ -104,7 +104,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
   {
     id: "ai-tools",
     title: "AI Tools for Faculty, Students & Administrators",
-    source: "Toolkit · Page 4 / Appendix · Pages 40–47",
+    source: "Appendix · Pages 39–46",
     intro: "The highlight reel of the appendix tool guide — the tools featured at today's stations plus the most broadly useful picks for each audience.",
     interactive: false,
     blocks: [
@@ -149,6 +149,14 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
     intro: "AI Across Program Design at a regional public university. We work through this case together, then you capture your reflections below.",
     interactive: true,
     blocks: [
+      { kind: "heading", text: "Institution Profile" },
+      { kind: "list", items: [
+        "Type: Comprehensive regional public university (12,849 students as of Fall 2025)",
+        "Context: Rural northwest Kansas; largest comprehensive regional public university in the state",
+        "Enrollment composition: ~70% of students take some or all coursework online; significant population of working adults and first-generation students",
+        "AI infrastructure: Standing Generative AI Task Force, embedded AI literacy in the first-year seminar, AI listening sessions across all colleges, and standardized institutional guidelines",
+        "Reporting context: Annual AI initiatives report submitted to the Kansas Board of Regents",
+      ]},
       { kind: "heading", text: "The Situation" },
       { kind: "paragraph", text: "FHSU (12,849 students; ~70% take some or all coursework online) faced a familiar tension: the same AI tools faculty were embedding as professional practice — clinical simulation chatbots, AI-assisted reading instruction — were framed elsewhere in the same programs as integrity threats. Students received contradictory signals: in one course AI was a required clinical training partner, in the next a banned shortcut. The question became how to build coherence between AI as taught content, AI as instructional tool, and AI as object of professional judgment." },
       { kind: "heading", text: "The Response — Three Active Levels" },
@@ -156,6 +164,11 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
         "Level 1 · Institutional Infrastructure: standing Generative AI Task Force; AI listening sessions across all colleges; standardized AI guidance across Academic Integrity, Teaching, and Scholarly Activities documents; AI literacy in the first-year seminar; AI Institute & Fair, Hackathon, and Living Learning Community",
         "Level 2 · Program-Level Application: BSW/MSW redesign — ten-course curriculum audit in two waves, four-tab curriculum matrix, chatbot simulations, three-level human-in-the-loop governance, realist evaluation for longitudinal study",
         "Level 3 · Faculty Capacity: distributed instructional design team, Digital Teaching Champions peer mentoring, AI workshops for varied audiences, workload recognition reframed as institutional sustainability",
+      ]},
+      { kind: "heading", text: "Current Status" },
+      { kind: "list", items: [
+        "Complete: Two annual GenAI Task Force reports submitted; AI initiatives report submitted to the Kansas Board of Regents (May 2026); AI Listening Sessions synthesis across all colleges; Wave 1 and Wave 2 course audits in the BSW and MSW programs; cross-cutting recommendations developed for the 2026 Digital Master Plan update",
+        "In Progress: Fall 2026 deployment of the redesigned BSW and MSW curricula; longitudinal program evaluation design using realist evaluation methodology; scaling the program-level model to other accreditation-bound programs",
       ]},
       { kind: "heading", text: "Key Lessons" },
       { kind: "list", items: [
@@ -244,7 +257,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
   {
     id: "prompt-library",
     title: "Prompt Library",
-    source: "Appendix · Pages 54–62",
+    source: "Appendix · Pages 53–60",
     intro: "Copy and adapt these prompts into any AI tool (ChatGPT, Claude, Gemini, Copilot). Text in [brackets] is where you insert your specifics. The full library covers course design, assessment, feedback, and administrative efficiency.",
     interactive: false,
     blocks: [
@@ -264,7 +277,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
   {
     id: "policy-templates",
     title: "Policy Language Templates",
-    source: "Appendix · Pages 63–69",
+    source: "Appendix · Pages 61–68",
     intro: "Draft language for AI use policies, academic integrity guidelines, and student-facing guidance. All templates should be reviewed by legal counsel and governance bodies, and adapted to your local context.",
     interactive: false,
     blocks: [
@@ -296,7 +309,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
   {
     id: "resources",
     title: "Curated Resource List",
-    source: "Appendix · Pages 47–53",
+    source: "Appendix · Pages 47–52",
     intro: "For institutional leaders and policy practitioners. Cross-regional starting points first, then context-specific resources for US/Western, ASEAN, and Indian higher education.",
     interactive: false,
     blocks: [
