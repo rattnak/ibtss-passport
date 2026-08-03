@@ -12,11 +12,21 @@ export type Station = {
   accent: string;
   emoji: string;
   resources: Resource[];
+  /** Optional note shown above take-home prompts, e.g. plan or app requirements. */
+  caveat?: string;
+  /** Optional copyable take-home prompts, rendered in a monospace block with a copy button. */
+  takeHomePrompts?: TakeHomePrompt[];
 };
 
 export type Resource = {
   title: string;
   url: string;
+};
+
+export type TakeHomePrompt = {
+  title: string;
+  where: string;
+  prompt: string;
 };
 
 export const STATIONS: Station[] = [
@@ -54,6 +64,105 @@ export const STATIONS: Station[] = [
       { title: "Claude Cowork — Product Overview", url: "https://www.anthropic.com/product/claude-cowork" },
       { title: "Get Started with Claude Cowork", url: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" },
       { title: "Claude by Anthropic", url: "https://claude.ai" },
+    ],
+    caveat:
+      "These are Claude Cowork features and require a paid Claude plan. Local folder access also requires the Claude Desktop app.",
+    takeHomePrompts: [
+      {
+        title: "Global Instructions",
+        where: "Settings > Cowork > Global instructions > Edit > Save",
+        prompt: `ROLE AND CONTEXT
+I am [job title] at [organization], a [one-line description].
+My work centers on [two or three core responsibilities].
+I produce work for [audiences].
+
+OUTPUT FORMAT DEFAULTS
+- Text documents: [Markdown / Word]
+- Spreadsheets: [Excel]
+- Slides: [PowerPoint]
+- Name deliverables using the pattern [YYYY-MM-DD-project-name]
+
+WRITING STANDARDS
+- Tone: [formal / plain professional]. Prefer concise output.
+- Do not use [constructions to avoid].
+- Match the terminology used in the source documents I provide.
+
+HARD RULES
+- Do not invent facts, figures, dates, citations, or approvals. Label anything unverified.
+- Ask before proceeding when the goal, audience, or output format is unclear.
+- Never delete or overwrite a file without confirming with me first.
+- Do not include real student or employee records in prompts sent to third-party services.
+
+VOCABULARY
+- [ACRONYM] = [expansion and what it means in my context]
+
+WORKING PREFERENCES
+- Present revisions as find-and-replace edits rather than full rewrites.
+- Flag decisions that need my input instead of resolving them silently.`,
+      },
+      {
+        title: "Scheduled Task — AI Industry & Policy News Digest",
+        where: "Type /schedule in any Cowork task",
+        prompt: `Name: AI Industry & Policy News Digest
+Description: Daily/weekly roundup of new model releases and policy/usage news from major AI
+labs (OpenAI, Anthropic, Google DeepMind, Meta), plus relevant YouTube coverage.
+
+Search the web for AI industry news from the past [24 hours / 7 days] and compile a briefing covering:
+
+1. New model releases or updates from major AI labs — prioritize OpenAI and Anthropic,
+   also include Google DeepMind, Meta, and xAI if relevant news exists.
+2. AI policy and regulation news — government actions, legislation, export controls,
+   safety frameworks, or major industry policy statements (US, EU, and any other
+   jurisdiction with significant developments).
+3. Notable AI usage/adoption news — enterprise deployments, major partnerships,
+   or usage-limit/access changes announced by these companies.
+4. Relevant YouTube videos published in this window — search YouTube for videos
+   discussing these same model releases or policy topics from credible tech/AI
+   channels, and list title + channel + link for each.
+
+For each item: 1-2 sentence summary + source link + publish date. Group by
+category (Models / Policy / Usage / YouTube). Skip speculation or rumors not
+confirmed by a credible source. If nothing new happened in a category, say so
+briefly rather than omitting the section.`,
+      },
+      {
+        title: "Organize a Messy Folder",
+        where: "Select a local folder in Cowork on desktop",
+        prompt: `Organize the files in the folder I have selected. Follow these steps in order.
+
+1. Read every file. Do not move, rename, or modify anything yet.
+2. Report what you found: total file count, file types, date range, and any files you cannot read.
+3. Propose a folder structure grouped by [document type / academic term / project / stakeholder]
+   and show it to me as a plain list.
+4. Stop and wait for my approval.
+5. After I approve, move the files into the structure and rename them using the pattern
+   YYYY-MM-DD-short-description.
+6. Create INVENTORY.md listing the original filename, new filename, and new location for every
+   file moved.
+7. Delete nothing. List apparent duplicates under a DUPLICATES heading in INVENTORY.md and leave
+   both copies in place. List anything unreadable or ambiguous under UNSORTED and leave it where
+   it is.`,
+      },
+      {
+        title: "Build a Dashboard from Responsible AI at Stanford",
+        where: "Any Cowork task with web access",
+        prompt: `Read the Responsible AI at Stanford guidance at https://uit.stanford.edu/security/responsibleai.
+
+1. Extract every distinct practice or expectation it states, covering data sensitivity, platform
+   awareness, disclosure and citation, and approved services by data risk classification.
+2. Turn each one into a single row in a readiness dashboard with these columns: practice,
+   what Stanford states, our current status (Not started / In progress / Established),
+   owner, evidence or artifact, and next action.
+3. Leave the status, owner, evidence, and next action columns blank for me to complete. Do not
+   guess my institution's status.
+4. Add a summary tab with counts by status and a simple chart, using formulas that recalculate
+   when I fill in the status column.
+5. Cite the source URL and the date you accessed it on the first tab.
+6. Deliver as an Excel file named responsible-ai-readiness-dashboard.xlsx.
+
+Note where the Stanford guidance is specific to Stanford's own systems, contracts, or data
+classification scheme and would need to be replaced rather than adopted directly.`,
+      },
     ],
   },
   {

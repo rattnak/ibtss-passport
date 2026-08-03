@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   BookOpen, Settings2, Search, ChevronDown,
   ExternalLink, Stamp, Timer, ScanLine, CheckCircle2, Trophy, LogIn,
+  Copy, Info,
 } from "lucide-react";
 import { STATIONS, getStation } from "@/lib/stations";
 import { useSession } from "@/lib/session";
@@ -27,6 +28,51 @@ type StampResult = {
   stampsCollected?: number;
   error?: string;
 };
+
+function PromptBlock({ title, where, prompt }: { title: string; where: string; prompt: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = useCallback(async () => {
+    await navigator.clipboard.writeText(prompt);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, [prompt]);
+
+  return (
+    <div style={{ marginBottom: 12 }}>
+      <p style={{ fontSize: 13, fontWeight: 700, color: "var(--fhsu-black)", marginBottom: 2 }}>{title}</p>
+      <p style={{ fontSize: 11.5, color: "#767676", marginBottom: 8 }}>Where: {where}</p>
+      <div style={{
+        position: "relative",
+        border: "1.5px solid rgba(247,168,0,0.3)", borderRadius: 12,
+        background: "white",
+      }}>
+        <button
+          onClick={copy}
+          aria-label={copied ? "Prompt copied to clipboard" : "Copy prompt to clipboard"}
+          style={{
+            position: "absolute", top: 8, right: 8,
+            display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
+            background: copied ? "rgba(247,168,0,0.14)" : "white",
+            color: copied ? "var(--gold-text)" : "var(--fhsu-black)",
+            border: "1.5px solid " + (copied ? "var(--fhsu-gold)" : "rgba(247,168,0,0.3)"),
+            borderRadius: 8, padding: "5px 10px", minHeight: 28,
+            fontSize: 11.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
+          }}
+        >
+          <Copy size={12} strokeWidth={2} aria-hidden="true" />
+          <span aria-live="polite">{copied ? "Copied!" : "Copy"}</span>
+        </button>
+        <pre style={{
+          fontFamily: "'SF Mono', 'Menlo', 'Consolas', monospace",
+          fontSize: 11.5, color: "#333", lineHeight: 1.6, whiteSpace: "pre-wrap", wordBreak: "break-word",
+          padding: "14px 90px 14px 14px", margin: 0,
+        }}>
+          {prompt}
+        </pre>
+      </div>
+    </div>
+  );
+}
 
 function parseStationId(text: string): number | null {
   // QR codes encode the /stamp/[id] URL; also accept a bare station number.
@@ -251,6 +297,28 @@ function StationsPageContent() {
                         </a>
                       ))}
                     </div>
+
+                    {station.takeHomePrompts && station.takeHomePrompts.length > 0 && (
+                      <>
+                        {station.caveat && (
+                          <div style={{
+                            display: "flex", alignItems: "flex-start", gap: 8,
+                            marginTop: 16, marginBottom: 14,
+                            background: "#FFF8E6", border: "1px solid rgba(247,168,0,0.35)",
+                            borderRadius: 8, padding: "10px 12px",
+                          }}>
+                            <Info size={14} color="var(--gold-text)" strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
+                            <p style={{ fontSize: 12, color: "#555", lineHeight: 1.5 }}>{station.caveat}</p>
+                          </div>
+                        )}
+                        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", color: "#767676", marginTop: 14, marginBottom: 8 }}>
+                          Take-Home Prompts
+                        </p>
+                        {station.takeHomePrompts.map((tp, ti) => (
+                          <PromptBlock key={`${station.id}-prompt-${ti}`} title={tp.title} where={tp.where} prompt={tp.prompt} />
+                        ))}
+                      </>
+                    )}
                   </div>
                 )}
               </div>
