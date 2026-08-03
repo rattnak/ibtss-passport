@@ -167,12 +167,19 @@ export default function StationPromptsPage() {
           </div>
         ))}
 
-        {hasPrompts && station.takeHomePrompts!.map((tp, ti) => (
-          <div key={`${station.id}-prompt-${ti}`} style={{ marginBottom: 20 }}>
-            <p style={{ fontSize: 13, fontWeight: 700, color: "var(--fhsu-black)", marginBottom: 2 }}>{tp.title}</p>
-            <PromptBlock label={`Where: ${tp.where}`} prompt={tp.prompt} />
-          </div>
-        ))}
+        {hasPrompts && (
+          <>
+            <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", color: "#767676", marginBottom: 8 }}>
+              General Instructions
+            </p>
+            {station.takeHomePrompts!.map((tp, ti) => (
+              <div key={`${station.id}-prompt-${ti}`} style={{ marginBottom: 20 }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: "var(--fhsu-black)", marginBottom: 2 }}>{tp.title}</p>
+                <PromptBlock label={`Where: ${tp.where}`} prompt={tp.prompt} />
+              </div>
+            ))}
+          </>
+        )}
 
         <Footer />
       </div>

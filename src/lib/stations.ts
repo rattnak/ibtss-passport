@@ -85,6 +85,40 @@ export const STATIONS: Station[] = [
     ],
     caveat:
       "These are Claude Cowork features and require a paid Claude plan. Local folder access also requires the Claude Desktop app.",
+    takeHomePrompts: [
+      {
+        title: "Global Instructions",
+        where: "Settings > Cowork > Global instructions > Edit > Save",
+        prompt: `ROLE AND CONTEXT
+I am [job title] at [organization], a [one-line description].
+My work centers on [two or three core responsibilities].
+I produce work for [audiences].
+
+OUTPUT FORMAT DEFAULTS
+- Text documents: [Markdown / Word]
+- Spreadsheets: [Excel]
+- Slides: [PowerPoint]
+- Name deliverables using the pattern [YYYY-MM-DD-project-name]
+
+WRITING STANDARDS
+- Tone: [formal / plain professional]. Prefer concise output.
+- Do not use [constructions to avoid].
+- Match the terminology used in the source documents I provide.
+
+HARD RULES
+- Do not invent facts, figures, dates, citations, or approvals. Label anything unverified.
+- Ask before proceeding when the goal, audience, or output format is unclear.
+- Never delete or overwrite a file without confirming with me first.
+- Do not include real student or employee records in prompts sent to third-party services.
+
+VOCABULARY
+- [ACRONYM] = [expansion and what it means in my context]
+
+WORKING PREFERENCES
+- Present revisions as find-and-replace edits rather than full rewrites.
+- Flag decisions that need my input instead of resolving them silently.`,
+      },
+    ],
     demos: [
       {
         title: "Demo 1 — Folder Organizer",
