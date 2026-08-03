@@ -3,8 +3,9 @@
 import { useCallback, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ChevronLeft, Copy, Info, PlayCircle } from "lucide-react";
+import { ChevronLeft, Copy, Info, PlayCircle, LogIn, UserPlus } from "lucide-react";
 import { getStation } from "@/lib/stations";
+import { useSession } from "@/lib/session";
 import { Footer } from "@/components/Footer";
 
 const STATION_COLORS = [
@@ -86,6 +87,7 @@ export default function StationPromptsPage() {
   const stationId = Number(params.stationId);
   const station = getStation(stationId);
   const sc = STATION_COLORS[stationId - 1];
+  const { email, openSignIn } = useSession();
 
   const hasDemos = station?.demos && station.demos.length > 0;
   const hasPrompts = station?.takeHomePrompts && station.takeHomePrompts.length > 0;
@@ -98,6 +100,37 @@ export default function StationPromptsPage() {
             Nothing Here Yet
           </p>
           <Link href="/stations" style={{ color: "var(--gold-text)", fontWeight: 700, fontSize: 14 }}>← Back to Stations</Link>
+        </div>
+      </main>
+    );
+  }
+
+  if (!email) {
+    return (
+      <main className="min-h-full flex items-center justify-center px-4" style={{ background: "white" }}>
+        <div style={{ background: "var(--cream)", borderRadius: 20, padding: 24, width: "100%", maxWidth: 360, textAlign: "center", boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}>
+          <h2 style={{ fontFamily: "'Barlow Condensed', 'Barlow', sans-serif", fontSize: 18, color: "var(--fhsu-black)", fontWeight: 700, marginBottom: 4 }}>
+            Sign in to view
+          </h2>
+          <p style={{ fontSize: 13, color: "#888", marginBottom: 20 }}>
+            Sign in with your passport email to view this station&apos;s prompts.
+          </p>
+          <button
+            onClick={() => openSignIn(`/stations/${stationId}/prompts`)}
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
+              width: "100%", background: sc.color, color: "white",
+              border: "none", borderRadius: 14, padding: "14px 0",
+              fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+            }}
+          >
+            <LogIn size={16} strokeWidth={2} aria-hidden="true" /> Sign In
+          </button>
+          <p style={{ textAlign: "center", fontSize: 12, color: "#aaa", marginTop: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
+            <UserPlus size={13} strokeWidth={2} aria-hidden="true" />
+            No passport yet?{" "}
+            <a href="/my-passport" style={{ color: sc.color, fontWeight: 600 }}>Register here</a>
+          </p>
         </div>
       </main>
     );
@@ -154,7 +187,7 @@ export default function StationPromptsPage() {
               </a>
             )}
 
-            {demo.prompt && <PromptBlock label="Prompt used in this demo" prompt={demo.prompt} />}
+            {demo.prompt && <PromptBlock label="Prompts for this demo" prompt={demo.prompt} />}
 
             <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", color: "#767676", marginBottom: 8 }}>
               Worksheet
