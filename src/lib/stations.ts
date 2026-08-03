@@ -140,10 +140,12 @@ WORKING PREFERENCES
         videoUrl: "", // TODO: add hosted video URL
         prompt: `Read the data files in this folder, which are downloaded from the Responsible AI chapter of the Stanford HAI AI Index Report 2026.
 
-Extract the key data points and findings from the data provided.
-Turn them into an interactive chart dashboard a non-technical reader can browse.
-Cite the report and the date the data was accessed on the first tab or page.
-Note where a chart simplifies or aggregates the source data.`,
+1. Extract the key data points and findings from the data provided.
+2. Turn them into an interactive chart dashboard a non-technical reader can browse.
+3. Cite the report and the date the data was accessed on the first tab or page.
+4. Note where a chart simplifies or aggregates the source data.
+5. Build it as a single self-contained HTML file: bundle any JavaScript libraries (e.g. Chart.js) directly into the file rather than loading them from a CDN or any external script tag. The dashboard must render correctly with no internet connection and no external requests of any kind.
+6. Before delivering, verify the dashboard actually renders, not just that the data and code are individually valid. Run the file through something that executes the full page end-to-end (e.g. a headless browser or a JS engine with no network access) and confirm the navigation, all tabs, and all chart canvases actually get built with no runtime errors. Checking that the JSON parses or that the JS has no syntax errors is not sufficient on its own, since a missing external dependency fails silently at runtime and won't show up in either of those checks.`,
         worksheet: {
           trigger: "Participant points Cowork at the Stanford HAI AI Index Report 2026 and asks for a dashboard.",
           source: "The Responsible AI chapter of the published Stanford HAI AI Index Report 2026.",
