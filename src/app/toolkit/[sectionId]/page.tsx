@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   ChevronLeft, ExternalLink, PenLine, BookOpen, CheckCircle2,
-  CloudUpload, Check, LogIn, Gift, Lock,
+  CloudUpload, Check, LogIn, Gift, Lock, Copy,
 } from "lucide-react";
 import { getToolkitSection, ToolkitBlock, ToolkitField } from "@/lib/toolkit";
 import { isWorkshopOver } from "@/lib/agenda";
@@ -106,6 +106,43 @@ function FieldInput({ field, value, onChange }: {
   );
 }
 
+function PromptQuote({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = useCallback(async () => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, [text]);
+
+  return (
+    <blockquote style={{
+      position: "relative",
+      background: "var(--fhsu-black)", borderRadius: 12, padding: "16px 90px 16px 18px",
+      fontSize: 13.5, color: "rgba(255,255,255,0.9)", lineHeight: 1.7,
+      fontStyle: "italic", borderLeft: "4px solid var(--fhsu-gold)",
+      whiteSpace: "pre-wrap",
+    }}>
+      <button
+        onClick={copy}
+        aria-label={copied ? "Prompt copied to clipboard" : "Copy prompt to clipboard"}
+        style={{
+          position: "absolute", top: 12, right: 12,
+          display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
+          background: copied ? "rgba(247,168,0,0.2)" : "rgba(255,255,255,0.1)",
+          color: copied ? "var(--fhsu-gold)" : "white",
+          border: "1.5px solid " + (copied ? "var(--fhsu-gold)" : "rgba(255,255,255,0.3)"),
+          borderRadius: 8, padding: "5px 10px", minHeight: 28,
+          fontSize: 11.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", fontStyle: "normal",
+        }}
+      >
+        <Copy size={12} strokeWidth={2} aria-hidden="true" />
+        <span aria-live="polite">{copied ? "Copied!" : "Copy"}</span>
+      </button>
+      {text}
+    </blockquote>
+  );
+}
+
 function Block({ block, responses, onField }: {
   block: ToolkitBlock;
   responses: Responses;
@@ -131,6 +168,8 @@ function Block({ block, responses, onField }: {
           {block.text}
         </blockquote>
       );
+    case "prompt":
+      return <PromptQuote text={block.text} />;
     case "list":
       return (
         <ul style={{ display: "flex", flexDirection: "column", gap: 8, paddingLeft: 0, listStyle: "none" }}>

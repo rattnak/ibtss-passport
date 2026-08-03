@@ -26,18 +26,18 @@ function PromptBlock({ label, prompt }: { label: string; prompt: string }) {
       <p style={{ fontSize: 11.5, color: "#767676", marginBottom: 8 }}>{label}</p>
       <div style={{
         position: "relative",
-        border: "1.5px solid rgba(247,168,0,0.3)", borderRadius: 12,
-        background: "white",
+        background: "var(--fhsu-black)", borderRadius: 12,
+        borderLeft: "4px solid var(--fhsu-gold)",
       }}>
         <button
           onClick={copy}
           aria-label={copied ? "Prompt copied to clipboard" : "Copy prompt to clipboard"}
           style={{
-            position: "absolute", top: 8, right: 8,
+            position: "absolute", top: 12, right: 12,
             display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-            background: copied ? "rgba(247,168,0,0.14)" : "white",
-            color: copied ? "var(--gold-text)" : "var(--fhsu-black)",
-            border: "1.5px solid " + (copied ? "var(--fhsu-gold)" : "rgba(247,168,0,0.3)"),
+            background: copied ? "rgba(247,168,0,0.2)" : "rgba(255,255,255,0.1)",
+            color: copied ? "var(--fhsu-gold)" : "white",
+            border: "1.5px solid " + (copied ? "var(--fhsu-gold)" : "rgba(255,255,255,0.3)"),
             borderRadius: 8, padding: "5px 10px", minHeight: 28,
             fontSize: 11.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
           }}
@@ -47,7 +47,7 @@ function PromptBlock({ label, prompt }: { label: string; prompt: string }) {
         </button>
         <pre style={{
           fontFamily: "'SF Mono', 'Menlo', 'Consolas', monospace",
-          fontSize: 11.5, color: "#333", lineHeight: 1.6, whiteSpace: "pre-wrap", wordBreak: "break-word",
+          fontSize: 11.5, color: "rgba(255,255,255,0.9)", lineHeight: 1.6, whiteSpace: "pre-wrap", wordBreak: "break-word",
           padding: "14px 90px 14px 14px", margin: 0,
         }}>
           {prompt}
@@ -141,22 +141,18 @@ export default function StationPromptsPage() {
             <p style={{ fontSize: 15, fontWeight: 700, color: "var(--fhsu-black)", marginBottom: 6 }}>{demo.title}</p>
             <p style={{ fontSize: 13, color: "#555", lineHeight: 1.6, marginBottom: 12 }}>{demo.description}</p>
 
-            <div style={{
-              display: "flex", alignItems: "center", gap: 10,
-              background: "#F2F2F2", border: "1px dashed #CCC", borderRadius: 12,
-              padding: "18px 14px", marginBottom: 16,
-            }}>
-              <PlayCircle size={22} color="#999" strokeWidth={1.8} aria-hidden="true" style={{ flexShrink: 0 }} />
-              <p style={{ fontSize: 12.5, color: "#767676" }}>
-                {demo.videoUrl ? (
-                  <a href={demo.videoUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--gold-text)", fontWeight: 700, textDecoration: "none" }}>
-                    Watch the recording
-                  </a>
-                ) : (
-                  "Video coming soon."
-                )}
-              </p>
-            </div>
+            {demo.videoUrl && (
+              <a href={demo.videoUrl} target="_blank" rel="noopener noreferrer" style={{
+                display: "flex", alignItems: "center", gap: 10,
+                background: "#F2F2F2", border: "1px solid #E0E0E0", borderRadius: 12,
+                padding: "18px 14px", marginBottom: 16, textDecoration: "none",
+              }}>
+                <PlayCircle size={22} color="var(--gold-text)" strokeWidth={1.8} aria-hidden="true" style={{ flexShrink: 0 }} />
+                <p style={{ fontSize: 12.5, color: "var(--gold-text)", fontWeight: 700 }}>
+                  Watch the recording
+                </p>
+              </a>
+            )}
 
             {demo.prompt && <PromptBlock label="Prompt used in this demo" prompt={demo.prompt} />}
 
