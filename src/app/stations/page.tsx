@@ -255,7 +255,7 @@ function StationsPageContent() {
                         padding: "10px 12px", minHeight: 44, marginTop: 14,
                       }}>
                         <FileText size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
-                        {station.demos && station.demos.length > 0 ? "View demos & worksheet" : "View take-home prompts"}
+                        {station.demos && station.demos.length > 0 ? "View prompts" : "View take-home prompts"}
                       </Link>
                     )}
                   </div>

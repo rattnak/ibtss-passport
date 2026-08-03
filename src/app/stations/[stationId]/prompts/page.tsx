@@ -146,7 +146,7 @@ export default function StationPromptsPage() {
           </Link>
           <span aria-hidden="true" style={{ color: "#BBB", fontSize: 13 }}>/</span>
           <span aria-current="page" style={{ color: "var(--gold-text)", fontSize: 13, fontWeight: 700 }}>
-            {hasDemos ? "Demos & Worksheet" : "Take-Home Prompts"}
+            {hasDemos ? "Prompts" : "Take-Home Prompts"}
           </span>
         </nav>
 
@@ -154,7 +154,7 @@ export default function StationPromptsPage() {
           Station {station.id} · {station.audience}
         </p>
         <h1 style={{ fontFamily: "'Barlow Condensed', 'Barlow', sans-serif", fontSize: 26, fontWeight: 700, color: "var(--fhsu-black)", marginBottom: 20 }}>
-          {hasDemos ? "Demos & Worksheet" : "Take-Home Prompts"}
+          {hasDemos ? "Prompts" : "Take-Home Prompts"}
         </h1>
 
         {station.caveat && (
