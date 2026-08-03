@@ -16,6 +16,8 @@ export type Station = {
   caveat?: string;
   /** Optional copyable take-home prompts, rendered in a monospace block with a copy button. */
   takeHomePrompts?: TakeHomePrompt[];
+  /** Optional recorded-demo walkthroughs, each paired with a four-box worksheet. */
+  demos?: Demo[];
 };
 
 export type Resource = {
@@ -27,6 +29,22 @@ export type TakeHomePrompt = {
   title: string;
   where: string;
   prompt: string;
+};
+
+export type DemoWorksheet = {
+  trigger: string;
+  source: string;
+  action: string;
+  humanReview: string;
+};
+
+export type Demo = {
+  title: string;
+  description: string;
+  /** Hosted recording URL. Left blank until the video is produced. */
+  videoUrl?: string;
+  prompt?: string;
+  worksheet: DemoWorksheet;
 };
 
 export const STATIONS: Station[] = [
@@ -52,11 +70,11 @@ export const STATIONS: Station[] = [
     id: 2,
     title: "Station 2 — Administrators & Staff: Claude Cowork",
     stampLabel: "Admin · Claude Cowork",
-    takeHome: "Draft AI use policy + Human Review Checklist",
+    takeHome: "Demo worksheet: trigger, source, action, human review (×3)",
     audience: "Administrators & Staff",
     tools: ["Claude Cowork"],
     description:
-      "Delegate real office work to Claude Cowork — reading and writing files, working across connected apps like Slack and Google Drive, and carrying multi-step tasks through to a finished deliverable. Draft AI use policy language and sketch human-in-the-loop workflows for scheduling, reporting, and recurring office tasks, with a clear human review point at every step.",
+      "Claude Cowork requires a paid Claude plan and the Claude Desktop app, so this station is a video demonstration rather than hands-on use. Watch three short recorded demos of Cowork completing real office work, then fill out a worksheet identifying the trigger, information source, agent action, and human review point in each one.",
     color: "from-emerald-600 to-emerald-800",
     accent: "emerald",
     emoji: "⚙️",
@@ -67,42 +85,56 @@ export const STATIONS: Station[] = [
     ],
     caveat:
       "These are Claude Cowork features and require a paid Claude plan. Local folder access also requires the Claude Desktop app.",
-    takeHomePrompts: [
+    demos: [
       {
-        title: "Global Instructions",
-        where: "Settings > Cowork > Global instructions > Edit > Save",
-        prompt: `ROLE AND CONTEXT
-I am [job title] at [organization], a [one-line description].
-My work centers on [two or three core responsibilities].
-I produce work for [audiences].
+        title: "Demo 1 — Folder Organizer",
+        description:
+          "Cowork reorganizes a messy sample folder — renaming files, sorting them into a proposed structure, and flagging duplicates — with a visible human approval step before anything is moved or changed.",
+        videoUrl: "", // TODO: add hosted video URL
+        prompt: `Organize the files in the folder I have selected. Follow these steps in order.
 
-OUTPUT FORMAT DEFAULTS
-- Text documents: [Markdown / Word]
-- Spreadsheets: [Excel]
-- Slides: [PowerPoint]
-- Name deliverables using the pattern [YYYY-MM-DD-project-name]
-
-WRITING STANDARDS
-- Tone: [formal / plain professional]. Prefer concise output.
-- Do not use [constructions to avoid].
-- Match the terminology used in the source documents I provide.
-
-HARD RULES
-- Do not invent facts, figures, dates, citations, or approvals. Label anything unverified.
-- Ask before proceeding when the goal, audience, or output format is unclear.
-- Never delete or overwrite a file without confirming with me first.
-- Do not include real student or employee records in prompts sent to third-party services.
-
-VOCABULARY
-- [ACRONYM] = [expansion and what it means in my context]
-
-WORKING PREFERENCES
-- Present revisions as find-and-replace edits rather than full rewrites.
-- Flag decisions that need my input instead of resolving them silently.`,
+1. Read every file. Do not move, rename, or modify anything yet.
+2. Report what you found: total file count, file types, date range, and any files you cannot read.
+3. Propose a folder structure grouped by [document type / academic term / project / stakeholder]
+   and show it to me as a plain list.
+4. Stop and wait for my approval.
+5. After I approve, move the files into the structure and rename them using the pattern
+   YYYY-MM-DD-short-description.
+6. Create INVENTORY.md listing the original filename, new filename, and new location for every
+   file moved.
+7. Delete nothing. List apparent duplicates under a DUPLICATES heading in INVENTORY.md and leave
+   both copies in place. List anything unreadable or ambiguous under UNSORTED and leave it where
+   it is.`,
+        worksheet: {
+          trigger: "Participant selects a local folder and asks Cowork to organize it.",
+          source: "The files already inside the selected folder — names, types, and contents.",
+          action: "Cowork reads every file, proposes a folder structure and renaming pattern, and lists duplicates and unreadable files.",
+          humanReview: "Cowork stops and waits for explicit approval before it moves, renames, or deletes anything.",
+        },
       },
       {
-        title: "Scheduled Task — AI Industry & Policy News Digest",
-        where: "Type /schedule in any Cowork task",
+        title: "Demo 2 — Responsible AI Dashboard",
+        description:
+          "Cowork builds an interactive chart dashboard from real data in the Responsible AI chapter of the Stanford HAI AI Index Report 2026, turning published research into a browsable artifact.",
+        videoUrl: "", // TODO: add hosted video URL
+        prompt: `Read the Responsible AI chapter of the Stanford HAI AI Index Report 2026.
+
+1. Extract the key data points and findings from that chapter.
+2. Turn them into an interactive chart dashboard a non-technical reader can browse.
+3. Cite the report and the date you accessed it on the first tab or page.
+4. Note where a chart simplifies or aggregates the source data.`,
+        worksheet: {
+          trigger: "Participant points Cowork at the Stanford HAI AI Index Report 2026 and asks for a dashboard.",
+          source: "The Responsible AI chapter of the published Stanford HAI AI Index Report 2026.",
+          action: "Cowork extracts the data, builds interactive charts, and cites the source report.",
+          humanReview: "Participant checks the chart data and framing against the source chapter before sharing it further.",
+        },
+      },
+      {
+        title: "Demo 3 — Scheduled Daily News Task",
+        description:
+          "Cowork is set up once to run a daily automated news briefing, demonstrating a tool that continues to act on a schedule without being re-asked each time.",
+        videoUrl: "", // TODO: add hosted video URL
         prompt: `Name: AI Industry & Policy News Digest
 Description: Daily/weekly roundup of new model releases and policy/usage news from major AI
 labs (OpenAI, Anthropic, Google DeepMind, Meta), plus relevant YouTube coverage.
@@ -124,44 +156,12 @@ For each item: 1-2 sentence summary + source link + publish date. Group by
 category (Models / Policy / Usage / YouTube). Skip speculation or rumors not
 confirmed by a credible source. If nothing new happened in a category, say so
 briefly rather than omitting the section.`,
-      },
-      {
-        title: "Organize a Messy Folder",
-        where: "Select a local folder in Cowork on desktop",
-        prompt: `Organize the files in the folder I have selected. Follow these steps in order.
-
-1. Read every file. Do not move, rename, or modify anything yet.
-2. Report what you found: total file count, file types, date range, and any files you cannot read.
-3. Propose a folder structure grouped by [document type / academic term / project / stakeholder]
-   and show it to me as a plain list.
-4. Stop and wait for my approval.
-5. After I approve, move the files into the structure and rename them using the pattern
-   YYYY-MM-DD-short-description.
-6. Create INVENTORY.md listing the original filename, new filename, and new location for every
-   file moved.
-7. Delete nothing. List apparent duplicates under a DUPLICATES heading in INVENTORY.md and leave
-   both copies in place. List anything unreadable or ambiguous under UNSORTED and leave it where
-   it is.`,
-      },
-      {
-        title: "Build a Dashboard from Responsible AI at Stanford",
-        where: "Any Cowork task with web access",
-        prompt: `Read the Responsible AI at Stanford guidance at https://uit.stanford.edu/security/responsibleai.
-
-1. Extract every distinct practice or expectation it states, covering data sensitivity, platform
-   awareness, disclosure and citation, and approved services by data risk classification.
-2. Turn each one into a single row in a readiness dashboard with these columns: practice,
-   what Stanford states, our current status (Not started / In progress / Established),
-   owner, evidence or artifact, and next action.
-3. Leave the status, owner, evidence, and next action columns blank for me to complete. Do not
-   guess my institution's status.
-4. Add a summary tab with counts by status and a simple chart, using formulas that recalculate
-   when I fill in the status column.
-5. Cite the source URL and the date you accessed it on the first tab.
-6. Deliver as an Excel file named responsible-ai-readiness-dashboard.xlsx.
-
-Note where the Stanford guidance is specific to Stanford's own systems, contracts, or data
-classification scheme and would need to be replaced rather than adopted directly.`,
+        worksheet: {
+          trigger: "A recurring daily schedule set up once with /schedule, not a one-time request.",
+          source: "A live web and YouTube search run fresh each time the schedule fires.",
+          action: "Cowork compiles a categorized briefing of model, policy, usage, and video news.",
+          humanReview: "Participant reads each day's briefing before acting on or sharing any item in it.",
+        },
       },
     ],
   },
