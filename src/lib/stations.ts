@@ -125,20 +125,7 @@ WORKING PREFERENCES
         description:
           "Cowork reorganizes a messy sample folder — renaming files, sorting them into a proposed structure, and flagging duplicates — with a visible human approval step before anything is moved or changed.",
         videoUrl: "", // TODO: add hosted video URL
-        prompt: `Organize the files in the folder I have selected. Follow these steps in order.
-
-1. Read every file. Do not move, rename, or modify anything yet.
-2. Report what you found: total file count, file types, date range, and any files you cannot read.
-3. Propose a folder structure grouped by [document type / academic term / project / stakeholder]
-   and show it to me as a plain list.
-4. Stop and wait for my approval.
-5. After I approve, move the files into the structure and rename them using the pattern
-   YYYY-MM-DD-short-description.
-6. Create INVENTORY.md listing the original filename, new filename, and new location for every
-   file moved.
-7. Delete nothing. List apparent duplicates under a DUPLICATES heading in INVENTORY.md and leave
-   both copies in place. List anything unreadable or ambiguous under UNSORTED and leave it where
-   it is.`,
+        prompt: "Rename every file in this folder to a consistent format, sort everything into subfolders by document type, move likely duplicates into a review folder without deleting anything, and write an index describing what you did. Show me your plan before you begin.",
         worksheet: {
           trigger: "Participant selects a local folder and asks Cowork to organize it.",
           source: "The files already inside the selected folder — names, types, and contents.",
@@ -151,12 +138,12 @@ WORKING PREFERENCES
         description:
           "Cowork builds an interactive chart dashboard from real data in the Responsible AI chapter of the Stanford HAI AI Index Report 2026, turning published research into a browsable artifact.",
         videoUrl: "", // TODO: add hosted video URL
-        prompt: `Read the Responsible AI chapter of the Stanford HAI AI Index Report 2026.
+        prompt: `Read the data files in this folder, which are downloaded from the Responsible AI chapter of the Stanford HAI AI Index Report 2026.
 
-1. Extract the key data points and findings from that chapter.
-2. Turn them into an interactive chart dashboard a non-technical reader can browse.
-3. Cite the report and the date you accessed it on the first tab or page.
-4. Note where a chart simplifies or aggregates the source data.`,
+Extract the key data points and findings from the data provided.
+Turn them into an interactive chart dashboard a non-technical reader can browse.
+Cite the report and the date the data was accessed on the first tab or page.
+Note where a chart simplifies or aggregates the source data.`,
         worksheet: {
           trigger: "Participant points Cowork at the Stanford HAI AI Index Report 2026 and asks for a dashboard.",
           source: "The Responsible AI chapter of the published Stanford HAI AI Index Report 2026.",
