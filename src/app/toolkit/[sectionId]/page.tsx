@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   ChevronLeft, ExternalLink, PenLine, BookOpen, CheckCircle2,
-  CloudUpload, Check, LogIn, Gift, Lock, Copy,
+  CloudUpload, Check, LogIn, Gift, Lock, Copy, FileText,
 } from "lucide-react";
-import { getToolkitSection, ToolkitBlock, ToolkitField } from "@/lib/toolkit";
+import { getToolkitSection, ToolkitBlock, ToolkitField, COWORK_PDF_KEY } from "@/lib/toolkit";
 import { isWorkshopOver } from "@/lib/agenda";
 import { useSession } from "@/lib/session";
 import { Footer } from "@/components/Footer";
@@ -103,6 +103,54 @@ function FieldInput({ field, value, onChange }: {
         );
       })}
     </div>
+  );
+}
+
+function CoworkPdfLink() {
+  const { email, openSignIn } = useSession();
+
+  if (!email) {
+    return (
+      <button
+        onClick={() => openSignIn()}
+        style={{
+          display: "flex", alignItems: "center", gap: 10, width: "100%",
+          background: "#FAFAFA", border: "1px solid #ECECEC",
+          borderRadius: 10, padding: "10px 12px", marginTop: 8, marginBottom: 24,
+          cursor: "pointer", fontFamily: "inherit", textAlign: "left",
+        }}
+      >
+        <div style={{
+          width: 28, height: 28, borderRadius: 8, flexShrink: 0,
+          background: "#EFEFEF", display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <Lock size={13} color="#888" strokeWidth={2} aria-hidden="true" />
+        </div>
+        <p style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "#767676" }}>Sign in to open the Claude Cowork slide deck</p>
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={`/api/toolkit/pdf?which=${COWORK_PDF_KEY}&email=${encodeURIComponent(email)}`}
+      target="_blank" rel="noopener noreferrer"
+      style={{
+        display: "flex", alignItems: "center", gap: 10,
+        background: "#FAFAFA", border: "1px solid #ECECEC",
+        borderRadius: 10, padding: "10px 12px", marginTop: 8, marginBottom: 24,
+        textDecoration: "none",
+      }}
+    >
+      <div style={{
+        width: 28, height: 28, borderRadius: 8, flexShrink: 0,
+        background: "#EFEFEF", display: "flex", alignItems: "center", justifyContent: "center",
+      }}>
+        <FileText size={14} color="#888" strokeWidth={2} aria-hidden="true" />
+      </div>
+      <p style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "var(--fhsu-black)" }}>Open Claude Cowork Slide Deck PDF</p>
+      <ExternalLink size={14} color="#999" strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
+    </a>
   );
 }
 
@@ -365,10 +413,15 @@ export default function ToolkitSectionPage() {
               );
             }
             if (block.kind === "paragraph") {
+              const prevHeading = [...section.blocks.slice(0, i)].reverse().find((b) => b.kind === "heading");
+              const isCoworkNote = prevHeading?.kind === "heading" && prevHeading.text === "Station 2 · Claude Cowork Slide Deck";
               return (
-                <p key={i} style={{ fontSize: 13, color: "#767676", lineHeight: 1.6, marginTop: 24 }}>
-                  {block.text}
-                </p>
+                <div key={i}>
+                  <p style={{ fontSize: 13, color: "#767676", lineHeight: 1.6, marginTop: 24 }}>
+                    {block.text}
+                  </p>
+                  {isCoworkNote && <CoworkPdfLink />}
+                </div>
               );
             }
             return null;

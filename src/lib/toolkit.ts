@@ -356,6 +356,8 @@ TOOLKIT_SECTIONS.push({
     { kind: "links", links: [
       { title: "Claim Your Credly Badge", url: "/Credly%20Badges%20at%20FHSU%20-%20Earner%20Experience.pdf", note: "Your digital badge is issued after the workshop team processes completions — this guide walks you through creating your account, accepting your badge, and adding it to LinkedIn" },
     ]},
+    { kind: "heading", text: "Station 2 · Claude Cowork Slide Deck" },
+    { kind: "paragraph", text: "Sign in with your passport email to open the Claude Cowork slide deck from Station 2." },
     { kind: "heading", text: "Keep Exploring Today's Tools" },
     { kind: "links", links: [
       { title: "Claude", url: "https://claude.ai", note: "Practice the Station 1 research and grant writing workflow on your own task" },
@@ -388,3 +390,4 @@ export function getToolkitSection(id: string): ToolkitSection | undefined {
 // private-assets/Worksheet.pdf and private-assets/Participant-Toolkit.pdf.
 export const WORKSHEET_PDF_KEY = "worksheet";
 export const PARTICIPANT_TOOLKIT_PDF_KEY = "toolkit";
+export const COWORK_PDF_KEY = "cowork";

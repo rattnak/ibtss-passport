@@ -2,13 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { readFile } from "fs/promises";
 import path from "path";
 import { supabaseAdmin } from "@/lib/supabase";
+import { isWorkshopOver } from "@/lib/agenda";
 
 // Server-enforced gate: the PDFs live outside public/ (private-assets/), so
 // they aren't reachable by a guessed static URL — this route is the only
 // way to fetch them, and it requires a verified participant email.
-const FILES: Record<string, { file: string; downloadName: string }> = {
+const FILES: Record<string, { file: string; downloadName: string; postWorkshopOnly?: boolean }> = {
   worksheet: { file: "Worksheet.pdf", downloadName: "IBTSS-2026-Worksheet.pdf" },
   toolkit: { file: "Participant-Toolkit.pdf", downloadName: "IBTSS-2026-Participant-Toolkit.pdf" },
+  cowork: { file: "Claude Cowork.pdf", downloadName: "IBTSS-2026-Claude-Cowork.pdf", postWorkshopOnly: true },
 };
 
 export async function GET(req: NextRequest) {
@@ -18,6 +20,9 @@ export async function GET(req: NextRequest) {
 
   if (!entry) {
     return NextResponse.json({ error: "Unknown file." }, { status: 400 });
+  }
+  if (entry.postWorkshopOnly && !isWorkshopOver()) {
+    return NextResponse.json({ error: "Not available until the workshop ends." }, { status: 403 });
   }
   if (!email) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });

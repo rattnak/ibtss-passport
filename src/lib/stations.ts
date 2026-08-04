@@ -80,8 +80,8 @@ export const STATIONS: Station[] = [
     emoji: "⚙️",
     resources: [
       { title: "Claude Cowork — Product Overview", url: "https://www.anthropic.com/product/claude-cowork" },
-      { title: "Get Started with Claude Cowork", url: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" },
-      { title: "Claude by Anthropic", url: "https://claude.ai" },
+      { title: "Get Started with Claude Cowork", url: "https://support.claude.com/en/collections/19667525-claude-cowork" },
+      { title: "Introduction to Claude Cowork (Course)", url: "https://anthropic.skilljar.com/introduction-to-claude-cowork" },
       { title: "Stanford HAI AI Index Report 2026", url: "https://hai.stanford.edu/ai-index/2026-ai-index-report#chapters" },
     ],
     caveat:
