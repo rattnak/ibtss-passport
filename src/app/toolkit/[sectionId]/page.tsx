@@ -338,7 +338,7 @@ export default function ToolkitSectionPage() {
             Not yet — enjoy the workshop!
           </h1>
           <p style={{ fontSize: 13.5, color: "#666", lineHeight: 1.6, marginBottom: 20 }}>
-            Post-workshop resources unlock when the session ends on August 5 at 5:00 PM.
+            Post-workshop resources unlock when the session ends on August 5 at 4:30 PM.
           </p>
           <Link href="/toolkit" style={{ color: "var(--gold-text)", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
             ← Back to Toolkit

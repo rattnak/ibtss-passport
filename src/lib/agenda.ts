@@ -28,9 +28,9 @@ export const WORKSHOP_INFO = {
   ],
 };
 
-// Workshop ends Aug 5, 2026, 5:00 PM Indochina Time (Phnom Penh, UTC+7).
+// Workshop ends Aug 5, 2026, 4:30 PM Indochina Time (Phnom Penh, UTC+7).
 // Post-workshop resources unlock after this moment.
-export const WORKSHOP_END = new Date("2026-08-05T17:00:00+07:00");
+export const WORKSHOP_END = new Date("2026-08-05T16:30:00+07:00");
 
 export function isWorkshopOver(now: Date = new Date()): boolean {
   return now.getTime() >= WORKSHOP_END.getTime();

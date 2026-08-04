@@ -1,6 +1,6 @@
 "use client";
 
-// Post-workshop resources entry — locked until the workshop ends (Aug 5, 2026, 5:00 PM ICT).
+// Post-workshop resources entry — locked until the workshop ends (Aug 5, 2026, 4:30 PM ICT).
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -34,7 +34,7 @@ export default function PostWorkshopCard() {
         <div>
           <p style={{ fontSize: 13.5, fontWeight: 700, color: "#767676" }}>Post-Workshop Resources</p>
           <p style={{ fontSize: 12, color: "#999", marginTop: 2, lineHeight: 1.5 }}>
-            Unlocks when the session ends — Aug 5, 5:00 PM.
+            Unlocks when the session ends — Aug 5, 4:30 PM.
           </p>
         </div>
       </div>
