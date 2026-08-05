@@ -376,7 +376,7 @@ TOOLKIT_SECTIONS.push({
     ]},
     { kind: "heading", text: "Stay Connected" },
     { kind: "links", links: [
-      { title: "IBTSS 2026 International Conference", url: "https://www.aupp.edu.kh", note: "The main conference continues at AUPP, Phnom Penh" },
+      { title: "IBTSS 2026 International Conference", url: "https://www.aupp.edu.kh/ibtss2026/", note: "The main conference continues at AUPP, Phnom Penh" },
       { title: "FHSU Professional & Continuing Education", url: "https://www.fhsu.edu/pce/", note: "Upcoming workshops and programs from the team behind today's session" },
       { title: "Share your completion on LinkedIn", url: "https://www.linkedin.com/feed/hashtag/ibtss2026", note: "Post your passport with #IBTSS2026 #AIinEducation and see what other participants took away" },
     ]},
