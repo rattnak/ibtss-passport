@@ -8,6 +8,7 @@ import {
   CloudUpload, Check, LogIn, Gift, Lock, Copy, FileText,
 } from "lucide-react";
 import { getToolkitSection, ToolkitBlock, ToolkitField, COWORK_PDF_KEY } from "@/lib/toolkit";
+import { STATIONS } from "@/lib/stations";
 import { isWorkshopOver } from "@/lib/agenda";
 import { useSession } from "@/lib/session";
 import { Footer } from "@/components/Footer";
@@ -413,14 +414,46 @@ export default function ToolkitSectionPage() {
               );
             }
             if (block.kind === "paragraph") {
-              const prevHeading = [...section.blocks.slice(0, i)].reverse().find((b) => b.kind === "heading");
-              const isCoworkNote = prevHeading?.kind === "heading" && prevHeading.text === "Station 2 · Claude Cowork Slide Deck";
               return (
-                <div key={i}>
-                  <p style={{ fontSize: 13, color: "#767676", lineHeight: 1.6, marginTop: 24 }}>
-                    {block.text}
-                  </p>
-                  {isCoworkNote && <CoworkPdfLink />}
+                <p key={i} style={{ fontSize: 13, color: "#767676", lineHeight: 1.6, marginTop: 24 }}>
+                  {block.text}
+                </p>
+              );
+            }
+            if (block.kind === "stationResources") {
+              return (
+                <div key={i} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+                  {STATIONS.map((station) => (
+                    <div key={station.id}>
+                      <p style={{ fontSize: 12.5, fontWeight: 700, color: "var(--fhsu-black)", marginBottom: 8 }}>
+                        Station {station.id} · {station.audience}
+                      </p>
+                      <div className="card-grid">
+                        {station.resources.map((r) => (
+                          <a key={r.url + r.title} href={r.url} target="_blank" rel="noopener noreferrer" style={{
+                            display: "flex", alignItems: "center", gap: 12,
+                            background: "white",
+                            border: "1px solid #E8E8E8",
+                            borderLeft: "4px solid var(--fhsu-gold)",
+                            borderRadius: 12, padding: "13px 14px", minHeight: 64, textDecoration: "none",
+                            boxShadow: "0 1px 6px rgba(0,0,0,0.04)",
+                          }}>
+                            <div style={{
+                              width: 34, height: 34, borderRadius: 9, flexShrink: 0,
+                              background: "rgba(247,168,0,0.16)",
+                              display: "flex", alignItems: "center", justifyContent: "center",
+                            }}>
+                              <ExternalLink size={16} color="var(--gold-text)" strokeWidth={2} aria-hidden="true" />
+                            </div>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <p style={{ fontSize: 13.5, fontWeight: 700, color: "var(--fhsu-black)", lineHeight: 1.3 }}>{r.title}</p>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                      {station.id === 2 && <CoworkPdfLink />}
+                    </div>
+                  ))}
                 </div>
               );
             }

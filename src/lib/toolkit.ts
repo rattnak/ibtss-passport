@@ -14,7 +14,11 @@ export type ToolkitBlock =
   | { kind: "prompt"; text: string }
   | { kind: "list"; items: string[] }
   | { kind: "links"; links: { title: string; url: string; note?: string }[] }
-  | { kind: "field"; field: ToolkitField };
+  | { kind: "field"; field: ToolkitField }
+  /** Renders each station's resources grouped under its own subheading, pulled
+      live from STATIONS so this can't drift out of sync. Station 2's group
+      also gets the sign-in-gated Cowork slide deck link appended. */
+  | { kind: "stationResources" };
 
 export type ToolkitSection = {
   id: string;
@@ -352,23 +356,16 @@ TOOLKIT_SECTIONS.push({
   intro: "Where to go from here — keep exploring the tools you tried today, continue your learning, and stay connected with the workshop community.",
   interactive: false,
   blocks: [
-    { kind: "heading", text: "More Resources at the FHSU AI Community" },
-    { kind: "links", links: [
-      { title: "FHSU AI Community", url: "https://inscribe.education/main/fhsu/6754110229507742/home", note: "Continue the conversation, share what you tried, and find more AI resources from FHSU" },
-    ]},
     { kind: "heading", text: "Claim Your Credly Badge" },
     { kind: "links", links: [
       { title: "Claim Your Credly Badge", url: "/Credly%20Badges%20at%20FHSU%20-%20Earner%20Experience.pdf", note: "Your digital badge is issued after the workshop team processes completions — this guide walks you through creating your account, accepting your badge, and adding it to LinkedIn" },
     ]},
-    { kind: "heading", text: "Station 2 · Claude Cowork Slide Deck" },
-    { kind: "paragraph", text: "Sign in with your passport email to open the Claude Cowork slide deck from Station 2." },
-    { kind: "heading", text: "Keep Exploring Today's Tools" },
+    { kind: "heading", text: "More Resources at the FHSU AI Community" },
     { kind: "links", links: [
-      { title: "Claude", url: "https://claude.ai", note: "Practice the Station 1 research and grant writing workflow on your own task" },
-      { title: "Perplexity", url: "https://www.perplexity.ai", note: "Practice the Station 1 research and grant writing workflow on your own task" },
-      { title: "Claude Cowork", url: "https://www.anthropic.com/product/claude-cowork", note: "Delegate one real recurring task: trigger → information source → action → human review" },
-      { title: "Gemini Notebook (formerly NotebookLM)", url: "https://notebooklm.google.com", note: "Build a notebook from your own course materials this week" },
+      { title: "FHSU AI Community", url: "https://inscribe.education/main/fhsu/6754110229507742/home", note: "Continue the conversation, share what you tried, and find more AI resources from FHSU" },
     ]},
+    { kind: "heading", text: "All Station Resources" },
+    { kind: "stationResources" },
     { kind: "heading", text: "Continue Your Learning" },
     { kind: "links", links: [
       { title: "UNESCO — ChatGPT and AI in Higher Education: Quick Start Guide", url: "https://www.iesalc.unesco.org/en/", note: "A practical first read for bringing today's ideas to your institution" },
