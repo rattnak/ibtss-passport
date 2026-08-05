@@ -117,7 +117,7 @@ function CoworkPdfLink() {
         style={{
           display: "flex", alignItems: "center", gap: 10, width: "100%",
           background: "#FAFAFA", border: "1px solid #ECECEC",
-          borderRadius: 10, padding: "10px 12px", marginTop: 8, marginBottom: 24,
+          borderRadius: 10, padding: "10px 12px", marginTop: 8,
           cursor: "pointer", fontFamily: "inherit", textAlign: "left",
         }}
       >
@@ -139,7 +139,7 @@ function CoworkPdfLink() {
       style={{
         display: "flex", alignItems: "center", gap: 10,
         background: "#FAFAFA", border: "1px solid #ECECEC",
-        borderRadius: 10, padding: "10px 12px", marginTop: 8, marginBottom: 24,
+        borderRadius: 10, padding: "10px 12px", marginTop: 8,
         textDecoration: "none",
       }}
     >
