@@ -371,7 +371,6 @@ TOOLKIT_SECTIONS.push({
     ]},
     { kind: "heading", text: "Continue Your Learning" },
     { kind: "links", links: [
-      { title: "FHSU Artificial Intelligence Guidelines", url: "https://www.fhsu.edu", note: "Academic integrity, teaching, and scholarly-activity guidance from the FHSU Generative AI Task Force" },
       { title: "UNESCO — ChatGPT and AI in Higher Education: Quick Start Guide", url: "https://www.iesalc.unesco.org/en/", note: "A practical first read for bringing today's ideas to your institution" },
       { title: "Co-Intelligence by Ethan Mollick", url: "https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/", note: "The book most cited in faculty development programs on working with AI" },
     ]},
