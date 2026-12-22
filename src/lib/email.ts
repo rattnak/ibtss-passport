@@ -148,3 +148,33 @@ export async function sendCompletionEmail(
     `,
   });
 }
+
+export async function sendRegistrationReminder(email: string) {
+  const registerUrl = `${BASE_URL}/my-passport`;
+
+  return resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: "Reminder: Register your IBTSS 2026 AI Learning Passport",
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+        <div style="background:#000000;padding:32px;border-radius:16px 16px 0 0;">
+          <p style="color:#F7A800;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;">Fort Hays State University · IBTSS 2026</p>
+          <h1 style="color:white;margin:0;font-size:22px;">Register Your Passport</h1>
+        </div>
+        <div style="padding:32px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:0 0 16px 16px;">
+          <p style="color:#334155;">Hi,</p>
+          <p style="color:#334155;">We don't see a registered AI Learning Passport for you yet for today's IBTSS 2026 Pre-Conference Workshop, <em>AI in Higher Education: From Challenge to Opportunity</em>.</p>
+          <p style="color:#334155;">Registering takes under a minute and lets you collect stamps as you visit each of the three workshop stations, save your worksheet responses, and claim your Credly badge afterward.</p>
+          <div style="text-align:center;margin:32px 0;">
+            <a href="${registerUrl}" style="background:#F7A800;color:#000000;padding:14px 32px;border-radius:12px;text-decoration:none;font-weight:700;display:inline-block;">
+              Register My Passport
+            </a>
+          </div>
+          <p style="color:#334155;font-size:13px;line-height:1.6;">Use this email address when you register — it's the one on file for the workshop roster.</p>
+          <p style="color:#94a3b8;font-size:12px;">If you've already registered under a different email, please let the workshop team know so we can update our records.</p>
+        </div>
+      </div>
+    `,
+  });
+}
